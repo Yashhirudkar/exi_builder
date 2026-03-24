@@ -1,0 +1,1961 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exhibitors Data</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --blue: #1a56e8;
+      --blue-dark: #1344c8;
+      --blue-light: #e8efff;
+      --sidebar-bg: #fff;
+      --sidebar-width: 190px;
+      --header-h: 56px;
+      --text: #111827;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --row-hover: #f8fafc;
+      --tag-bg: #f3f4f6;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f9fafb;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* HEADER */
+    .header {
+      height: var(--header-h);
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      gap: 12px;
+      flex-shrink: 0;
+      z-index: 100;
+    }
+
+    .header-logo {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .header-logo span {
+      color: #111;
+    }
+
+    .header-spacer {
+      flex: 1;
+    }
+
+    .header-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    /* LAYOUT */
+    .layout {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: #fff;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 16px 0;
+      flex-shrink: 0;
+      overflow-y: auto;
+    }
+
+    .sidebar-label {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding: 8px 16px 4px;
+    }
+
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 16px;
+      font-size: 13.5px;
+      color: #374151;
+      cursor: pointer;
+      border-left: 3px solid transparent;
+      text-decoration: none;
+      transition: all 0.15s;
+      font-weight: 400;
+    }
+
+    .sidebar-item:hover {
+      background: #f3f4f6;
+      color: var(--blue);
+    }
+
+    .sidebar-item.active {
+      background: var(--blue-light);
+      color: var(--blue);
+      border-left-color: var(--blue);
+      font-weight: 500;
+    }
+
+    .sidebar-item svg {
+      opacity: 0.7;
+      flex-shrink: 0;
+    }
+
+    .sidebar-item.active svg {
+      opacity: 1;
+    }
+
+    /* MAIN CONTENT */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* PAGE HEADER */
+    .page-header {
+      background: var(--blue);
+      padding: 20px 28px;
+      color: #fff;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .page-header h1 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .page-header p {
+      font-size: 13px;
+      opacity: 0.8;
+    }
+
+    .page-header-right {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* BUILDER BODY */
+    .builder-body {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+      background: #f9fafb;
+    }
+
+    /* FILTERS PANEL */
+    .filters-panel {
+      width: 240px;
+      background: #fff;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      overflow-y: auto;
+    }
+
+    .filters-panel::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .filters-panel::-webkit-scrollbar-thumb {
+      background: #d1d5db;
+      border-radius: 4px;
+    }
+
+    .filters-header {
+      padding: 14px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 10;
+    }
+
+    .filters-header span {
+      font-size: 12px;
+      color: var(--blue);
+      cursor: pointer;
+      font-weight: 400;
+    }
+
+    .filter-section {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .filter-section-title {
+      padding: 10px 16px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+      user-select: none;
+    }
+
+    .filter-section-title:hover {
+      background: #f9fafb;
+    }
+
+    .filter-section-body {
+      padding: 6px 16px 12px;
+    }
+
+    .filter-search {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 12px;
+      color: var(--text);
+      outline: none;
+      margin-bottom: 8px;
+      font-family: inherit;
+    }
+
+    .filter-search:focus {
+      border-color: var(--blue);
+    }
+
+    .filter-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 0;
+      font-size: 12.5px;
+      color: #374151;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .filter-option input[type=checkbox] {
+      accent-color: var(--blue);
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .filter-option label {
+      cursor: pointer;
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .filter-range {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .filter-range input[type=number] {
+      width: 70px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 12px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .filter-range input[type=number]:focus {
+      border-color: var(--blue);
+    }
+
+    .filter-range span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .filter-options-list {
+      max-height: 160px;
+      overflow-y: auto;
+    }
+
+    .filter-options-list::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .filter-options-list::-webkit-scrollbar-thumb {
+      background: #d1d5db;
+      border-radius: 4px;
+    }
+
+    /* TABLE AREA */
+    .table-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 16px;
+      gap: 12px;
+    }
+
+    .table-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 340px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px 8px 36px;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .search-box input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(26, 86, 232, 0.1);
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .count-badge {
+      background: var(--blue-light);
+      color: var(--blue);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-left: auto;
+    }
+
+    .btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .btn:hover {
+      background: #f3f4f6;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-dark);
+    }
+
+    /* TABLE */
+    .table-wrapper {
+      flex: 1;
+      overflow: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .table-wrapper::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    .table-wrapper::-webkit-scrollbar-thumb {
+      background: #d1d5db;
+      border-radius: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    thead {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    thead tr {
+      background: #f8fafc;
+      border-bottom: 2px solid var(--border);
+    }
+
+    th {
+      padding: 11px 14px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.15s;
+    }
+
+    th:hover {
+      color: var(--blue);
+    }
+
+    th.sorted {
+      color: var(--blue);
+    }
+
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #f3f4f6;
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: var(--row-hover);
+    }
+
+    .company-name {
+      font-weight: 600;
+      color: var(--text);
+      max-width: 200px;
+    }
+
+    .company-website {
+      color: var(--blue);
+      font-size: 12px;
+      text-decoration: none;
+    }
+
+    .company-website:hover {
+      text-decoration: underline;
+    }
+
+    .contact-name {
+      font-weight: 500;
+    }
+
+    .email-link {
+      color: var(--blue);
+      font-size: 12px;
+      text-decoration: none;
+      max-width: 180px;
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .email-link:hover {
+      text-decoration: underline;
+    }
+
+    .tag {
+      background: var(--tag-bg);
+      border-radius: 4px;
+      padding: 2px 7px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      display: inline-block;
+      max-width: 160px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .emp-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #f0fdf4;
+      color: #16a34a;
+      border-radius: 4px;
+      padding: 2px 7px;
+      font-size: 11.5px;
+      font-weight: 500;
+      min-width: 36px;
+    }
+
+    .linkedin-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 5px;
+      background: #e8f0fe;
+      color: var(--blue);
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+
+    .linkedin-btn:hover {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    /* PAGINATION */
+    .pagination {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      font-size: 13px;
+    }
+
+    .page-btn {
+      min-width: 32px;
+      height: 32px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .page-btn:hover {
+      background: var(--blue-light);
+      color: var(--blue);
+      border-color: var(--blue);
+    }
+
+    .page-btn.active {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+
+    .page-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .page-info {
+      color: var(--text-muted);
+      margin: 0 6px;
+    }
+
+    .sort-arrow {
+      font-size: 10px;
+      margin-left: 2px;
+    }
+
+    /* EMPTY STATE */
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+      color: var(--text-muted);
+      gap: 12px;
+    }
+
+    .empty-state svg {
+      opacity: 0.3;
+    }
+
+    .empty-state p {
+      font-size: 14px;
+    }
+
+    /* CREDIT STYLES */
+    .credit-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .credit-count {
+      color: var(--blue);
+    }
+
+    .btn-buy-credits {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+
+    .btn-buy-credits:hover {
+      background: #fde68a;
+    }
+
+    .email-masked {
+      color: var(--text-muted);
+      cursor: pointer;
+      font-family: monospace;
+      letter-spacing: 1px;
+      font-size: 12px;
+      /* background: #f3f4f6; */
+      padding: 2px 6px;
+      border-radius: 4px;
+      display: inline-block;
+      transition: all 0.2s;
+    }
+
+    .email-masked:hover {
+      /* background: #e5e7eb; */
+      color: var(--blue);
+    }
+
+    .unlock-btn {
+      margin-left: 8px;
+      font-size: 11px;
+      padding: 2px 6px;
+      background: var(--blue-light);
+      color: var(--blue);
+      border: 1px solid var(--blue);
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    /* BUY CREDITS PAGE */
+    #buyCreditsPage {
+      display: none;
+      flex: 1;
+      overflow-y: auto;
+      background: #f8fafc;
+    }
+
+    .bc-page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .bc-left {
+      min-width: 0;
+    }
+
+    .bc-page-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+
+    .bc-head-icon {
+      width: 68px;
+      height: 68px;
+      background: linear-gradient(135deg, #DBEAFE 0%, #EFF6FF 100%);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 32px;
+    }
+
+    .bc-page-head h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+
+    .bc-page-head h1 .sub {
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 8px;
+    }
+
+    .bc-page-head p {
+      color: var(--text-muted);
+      font-size: 13.5px;
+      margin-top: 5px;
+      line-height: 1.5;
+    }
+
+    .bc-tier {
+      margin-bottom: 28px;
+    }
+
+    .bc-tier-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .bc-tier-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .bc-tier-range {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .bc-packs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .bc-pack-row {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: border-color .15s, box-shadow .15s, transform .12s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bc-pack-row::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #EFF6FF 0%, transparent 100%);
+      opacity: 0;
+      transition: opacity .15s;
+    }
+
+    .bc-pack-row:hover {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, .08);
+      transform: translateY(-1px);
+    }
+
+    .bc-pack-row:hover::before {
+      opacity: 1;
+    }
+
+    .bc-pack-row.selected {
+      border-color: var(--blue);
+      background: #EFF6FF;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, .12);
+    }
+
+    .bc-info {
+      position: relative;
+    }
+
+    .bc-credits-lbl {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .bc-credits-lbl .unit {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .bc-cpp {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .bc-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+
+    .bc-price-tag {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .bc-arrow {
+      width: 20px;
+      height: 20px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    /* Sidebar */
+    .bc-sidebar {
+      position: sticky;
+      top: 24px;
+    }
+
+    .bc-credits-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .bc-cur-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .bc-cur-value {
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--blue);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .bc-features {
+      list-style: none;
+    }
+
+    .bc-features li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text);
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bc-features li:last-child {
+      border-bottom: none;
+    }
+
+    .bc-check {
+      width: 18px;
+      height: 18px;
+      background: var(--blue);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .bc-check svg {
+      width: 10px;
+      height: 10px;
+      color: #fff;
+    }
+
+    .bc-checkout {
+      margin-top: 16px;
+      padding: 18px;
+      background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+      border-radius: 12px;
+      border: 1.5px solid #BFDBFE;
+      display: none;
+    }
+
+    .bc-checkout.visible {
+      display: block;
+      animation: bcFadeUp .2s ease;
+    }
+
+    @keyframes bcFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(6px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .bc-checkout-summary {
+      font-size: 13px;
+      color: var(--text);
+      margin-bottom: 14px;
+      line-height: 1.7;
+    }
+
+    .bc-checkout-summary strong {
+      font-size: 18px;
+      display: block;
+      color: var(--blue);
+    }
+
+    .bc-btn-buy {
+      display: block;
+      width: 100%;
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .15s, transform .1s;
+    }
+
+    .bc-btn-buy:hover {
+      background: #1D4ED8;
+      transform: translateY(-1px);
+    }
+
+    @media(max-width:768px) {
+      .bc-page {
+        grid-template-columns: 1fr;
+      }
+
+      .bc-sidebar {
+        position: static;
+      }
+
+      .bc-packs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-logo" onclick="showPage('builder-list')" style="cursor:pointer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <rect x="2" y="3" width="8" height="8" rx="2" fill="#1a56e8" />
+        <rect x="14" y="3" width="8" height="8" rx="2" fill="#1a56e8" opacity="0.6" />
+        <rect x="2" y="13" width="8" height="8" rx="2" fill="#1a56e8" opacity="0.6" />
+        <rect x="14" y="13" width="8" height="8" rx="2" fill="#1a56e8" />
+      </svg>
+      <span style="color:#1a56e8;">Exhibitors</span><span> Data</span>
+    </div>
+    <div class="header-spacer"></div>
+    <div style="display:flex; align-items:center; gap:16px;">
+      <div id="buyCreditsBtn" style="display:none;">
+        <a href="javascript:void(0)" class="btn-buy-credits" onclick="showPage('buy-credits')">Buy Credits</a>
+      </div>
+      <div class="credit-badge">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" />
+        </svg>
+        <span>Credits: <span class="credit-count" id="headerCredits">10</span></span>
+      </div>
+      <div class="header-avatar">R</div>
+    </div>
+  </header>
+
+  <!-- LAYOUT -->
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <nav class="sidebar">
+      <div class="sidebar-label">Menu</div>
+      <a class="sidebar-item" href="#">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="7" height="7" />
+          <rect x="14" y="3" width="7" height="7" />
+          <rect x="3" y="14" width="7" height="7" />
+          <rect x="14" y="14" width="7" height="7" />
+        </svg>
+        Dashboard
+      </a>
+      <a class="sidebar-item" href="#">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" />
+          <rect x="9" y="3" width="6" height="4" rx="1" />
+        </svg>
+        Events List
+      </a>
+      <a class="sidebar-item active" href="javascript:void(0)" onclick="showPage('builder-list')">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M23 21v-2a4 4 0 00-3-3.87" />
+          <path d="M16 3.13a4 4 0 010 7.75" />
+        </svg>
+        Builder-List
+      </a>
+
+      <div class="sidebar-label" style="margin-top:8px;">Account</div>
+      <a class="sidebar-item" href="#">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </svg>
+        Profile
+      </a>
+      <a class="sidebar-item" href="#">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" />
+          <polyline points="9 11 12 14 22 4" />
+        </svg>
+        Orders
+      </a>
+      <a class="sidebar-item" href="javascript:void(0)" onclick="showPage('buy-credits')">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <rect x="2" y="5" width="20" height="14" rx="2" />
+          <line x1="2" y1="10" x2="22" y2="10" />
+        </svg>
+        Buy Credits
+      </a>
+      <a class="sidebar-item" href="#">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="8" x2="12" y2="12" />
+          <line x1="12" y1="16" x2="12.01" y2="16" />
+        </svg>
+        Support
+      </a>
+      <a class="sidebar-item" href="#">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path
+            d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.778 7.778 5.5 5.5 0 017.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" />
+        </svg>
+        API Key
+      </a>
+      <a class="sidebar-item" href="#">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 16v-4" />
+          <path d="M12 8h.01" />
+        </svg>
+        Tutorial
+      </a>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main" id="mainDashboard">
+      <!-- PAGE HEADER -->
+      <div class="page-header">
+        <div>
+          <h1>Builder-List</h1>
+          <p>Exhibitor Database</p>
+        </div>
+      </div>
+
+      <!-- FILTERS -->
+      <div class="builder-body">
+        <div class="filters-panel">
+          <div class="filters-header">
+            <span style="font-size:13px;font-weight:600;color:#111;">Filters</span>
+            <span id="clearAllBtn">Clear All</span>
+          </div>
+
+          <!-- Search Filter -->
+          <div class="filter-section">
+            <div class="filter-section-title">Company / Contact
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </div>
+            <div class="filter-section-body">
+              <input class="filter-search" type="text" id="companySearch" placeholder="Search company or contact...">
+            </div>
+          </div>
+
+          <!-- Event Filter -->
+          <div class="filter-section">
+            <div class="filter-section-title" onclick="toggleSection('eventSection')">Events
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </div>
+            <div class="filter-section-body" id="eventSection">
+              <input class="filter-search" type="text" id="eventSearchInput" placeholder="Search events..."
+                oninput="filterEventOptions(this.value)">
+              <div class="filter-options-list" id="eventOptions"></div>
+            </div>
+          </div>
+
+          <!-- State Filter -->
+          <div class="filter-section">
+            <div class="filter-section-title" onclick="toggleSection('stateSection')">State / Location
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </div>
+            <div class="filter-section-body" id="stateSection">
+              <input class="filter-search" type="text" id="stateSearchInput" placeholder="Search states..."
+                oninput="filterStateOptions(this.value)">
+              <div class="filter-options-list" id="stateOptions"></div>
+            </div>
+          </div>
+
+          <!-- Job Title Filter -->
+          <div class="filter-section">
+            <div class="filter-section-title" onclick="toggleSection('titleSection')">Job Title
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </div>
+            <div class="filter-section-body" id="titleSection">
+              <input class="filter-search" type="text" id="titleSearchInput" placeholder="Search titles..."
+                oninput="filterTitleOptions(this.value)">
+              <div class="filter-options-list" id="titleOptions"></div>
+            </div>
+          </div>
+
+          <!-- Employees Filter -->
+          <div class="filter-section">
+            <div class="filter-section-title" onclick="toggleSection('empSection')">Employees
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </div>
+            <div class="filter-section-body" id="empSection">
+              <div class="filter-range">
+                <input type="number" id="empMin" placeholder="Min" min="0" oninput="applyFilters()">
+                <span>to</span>
+                <input type="number" id="empMax" placeholder="Max" min="0" oninput="applyFilters()">
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Details Filter -->
+          <div class="filter-section">
+            <div class="filter-section-title">Contact Details
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </div>
+            <div class="filter-section-body">
+              <label class="filter-option"><input type="checkbox" id="hasEmail" onchange="applyFilters()"><span>Has
+                  Email</span></label>
+              <label class="filter-option"><input type="checkbox" id="hasLinkedin" onchange="applyFilters()"><span>Has
+                  LinkedIn</span></label>
+              <label class="filter-option"><input type="checkbox" id="hasWebsite" onchange="applyFilters()"><span>Has
+                  Website</span></label>
+            </div>
+          </div>
+        </div>
+
+        <!-- TABLE AREA -->
+        <div class="table-area">
+          <div class="table-toolbar">
+            <div class="search-box">
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input type="text" id="globalSearch" placeholder="Search all fields..."
+                oninput="onGlobalSearch(this.value)">
+            </div>
+            <div class="count-badge" id="countBadge">501 results</div>
+            <button class="btn btn-primary" onclick="exportCSV()">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              Export CSV
+            </button>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th onclick="sortBy('company_name')" id="th_company_name">Company <span class="sort-arrow"
+                      id="arrow_company_name">↕</span></th>
+                  <th onclick="sortBy('first_name')" id="th_first_name">Contact <span class="sort-arrow"
+                      id="arrow_first_name">↕</span></th>
+                  <th onclick="sortBy('title')" id="th_title">Title <span class="sort-arrow" id="arrow_title">↕</span>
+                  </th>
+                  <th onclick="sortBy('product_name')" id="th_product_name">Product <span class="sort-arrow"
+                      id="arrow_product_name">↕</span>
+                  </th>
+                  <th onclick="sortBy('email')" id="th_email">Email <span class="sort-arrow" id="arrow_email">↕</span>
+                  </th>
+                  <th onclick="sortBy('employee_count')" id="th_employee_count">Employees <span class="sort-arrow"
+                      id="arrow_employee_count">↕</span></th>
+                  <th onclick="sortBy('state')" id="th_state">State <span class="sort-arrow" id="arrow_state">↕</span>
+                  </th>
+                  <th>Links</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+            <div id="emptyState" class="empty-state" style="display:none;">
+              <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <p>No results found. Try adjusting your filters.</p>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-shrink:0;padding-top:16px;">
+            <div style="font-size:12.5px;color:var(--text-muted);" id="pageInfo"></div>
+            <div class="pagination" id="pagination"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- BUY CREDITS PAGE -->
+    <div id="buyCreditsPage">
+      <div class="bc-page">
+        <!-- LEFT -->
+        <div class="bc-left">
+          <div class="bc-page-head">
+            <div class="bc-head-icon">💰</div>
+            <div>
+              <h1>Buy Credits <span class="sub">/ 1 Credit = 1 Full Contact <svg width="14" height="14"
+                    viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"
+                    style="vertical-align:middle;color:#94a3b8">
+                    <circle cx="10" cy="10" r="8" />
+                    <path d="M10 9v5M10 7h.01" />
+                  </svg></span></h1>
+              <p>Boost your prospecting with flexible, pay-as-you-go credits—buy more, save more, use at your own pace.
+              </p>
+            </div>
+          </div>
+
+          <!-- Starter Packs -->
+          <div class="bc-tier">
+            <div class="bc-tier-hdr"><span class="bc-tier-title">Starter Packs</span><span class="bc-tier-range">250 –
+                2,500 Credits</span></div>
+            <div class="bc-packs-grid">
+              <div class="bc-pack-row" onclick="bcSelectPack(this,250,99)">
+                <div class="bc-info">
+                  <div class="bc-credits-lbl">250<span class="unit">/Credits</span></div>
+                  <div class="bc-cpp">$0.40 per record/lead</div>
+                </div>
+                <div class="bc-right"><span class="bc-price-tag">$99</span><svg class="bc-arrow" fill="none"
+                    stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M9 18l6-6-6-6" />
+                  </svg></div>
+              </div>
+              <div class="bc-pack-row" onclick="bcSelectPack(this,500,159)">
+                <div class="bc-info">
+                  <div class="bc-credits-lbl">500<span class="unit">/Credits</span></div>
+                  <div class="bc-cpp">$0.32 per record/lead</div>
+                </div>
+                <div class="bc-right"><span class="bc-price-tag">$159</span><svg class="bc-arrow" fill="none"
+                    stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M9 18l6-6-6-6" />
+                  </svg></div>
+              </div>
+              <div class="bc-pack-row" onclick="bcSelectPack(this,750,229)">
+                <div class="bc-info">
+                  <div class="bc-credits-lbl">750<span class="unit">/Credits</span></div>
+                  <div class="bc-cpp">$0.31 per record/lead</div>
+                </div>
+                <div class="bc-right"><span class="bc-price-tag">$229</span><svg class="bc-arrow" fill="none"
+                    stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M9 18l6-6-6-6" />
+                  </svg></div>
+              </div>
+              <div class="bc-pack-row" onclick="bcSelectPack(this,1000,299)">
+                <div class="bc-info">
+                  <div class="bc-credits-lbl">1,000<span class="unit">/Credits</span></div>
+                  <div class="bc-cpp">$0.30 per record/lead</div>
+                </div>
+                <div class="bc-right"><span class="bc-price-tag">$299</span><svg class="bc-arrow" fill="none"
+                    stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M9 18l6-6-6-6" />
+                  </svg></div>
+              </div>
+              <div class="bc-pack-row" onclick="bcSelectPack(this,1500,399)">
+                <div class="bc-info">
+                  <div class="bc-credits-lbl">1,500<span class="unit">/Credits</span></div>
+                  <div class="bc-cpp">$0.27 per record/lead</div>
+                </div>
+                <div class="bc-right"><span class="bc-price-tag">$399</span><svg class="bc-arrow" fill="none"
+                    stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M9 18l6-6-6-6" />
+                  </svg></div>
+              </div>
+              <div class="bc-pack-row" onclick="bcSelectPack(this,2500,599)">
+                <div class="bc-info">
+                  <div class="bc-credits-lbl">2,500<span class="unit">/Credits</span></div>
+                  <div class="bc-cpp">$0.24 per record/lead</div>
+                </div>
+                <div class="bc-right"><span class="bc-price-tag">$599</span><svg class="bc-arrow" fill="none"
+                    stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M9 18l6-6-6-6" />
+                  </svg></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Growth Packs -->
+          <div class="bc-tier">
+            <div class="bc-tier-hdr"><span class="bc-tier-title">Growth Packs</span><span class="bc-tier-range">3,500 –
+                25,000 Credits</span></div>
+            <div class="bc-packs-grid">
+              <div class="bc-pack-row" onclick="bcSelectPack(this,3500,699)">
+                <div class="bc-info">
+                  <div class="bc-credits-lbl">3,500<span class="unit">/Credits</span></div>
+                  <div class="bc-cpp">$0.20 per record/lead</div>
+                </div>
+                <div class="bc-right"><span class="bc-price-tag">$699</span><svg class="bc-arrow" fill="none"
+                    stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M9 18l6-6-6-6" />
+                  </svg></div>
+              </div>
+              <div class="bc-pack-row" onclick="bcSelectPack(this,5000,799)">
+                <div class="bc-info">
+                  <div class="bc-credits-lbl">5,000<span class="unit">/Credits</span></div>
+                  <div class="bc-cpp">$0.16 per record/lead</div>
+                </div>
+                <div class="bc-right"><span class="bc-price-tag">$799</span><svg class="bc-arrow" fill="none"
+                    stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M9 18l6-6-6-6" />
+                  </svg></div>
+              </div>
+              <div class="bc-pack-row" onclick="bcSelectPack(this,7500,899)">
+                <div class="bc-info">
+                  <div class="bc-credits-lbl">7,500<span class="unit">/Credits</span></div>
+                  <div class="bc-cpp">$0.12 per record/lead</div>
+                </div>
+                <div class="bc-right"><span class="bc-price-tag">$899</span><svg class="bc-arrow" fill="none"
+                    stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M9 18l6-6-6-6" />
+                  </svg></div>
+              </div>
+              <div class="bc-pack-row" onclick="bcSelectPack(this,10000,999)">
+                <div class="bc-info">
+                  <div class="bc-credits-lbl">10,000<span class="unit">/Credits</span></div>
+                  <div class="bc-cpp">$0.10 per record/lead</div>
+                </div>
+                <div class="bc-right"><span class="bc-price-tag">$999</span><svg class="bc-arrow" fill="none"
+                    stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M9 18l6-6-6-6" />
+                  </svg></div>
+              </div>
+              <div class="bc-pack-row" onclick="bcSelectPack(this,15000,1299)">
+                <div class="bc-info">
+                  <div class="bc-credits-lbl">15,000<span class="unit">/Credits</span></div>
+                  <div class="bc-cpp">$0.09 per record/lead</div>
+                </div>
+                <div class="bc-right"><span class="bc-price-tag">$1,299</span><svg class="bc-arrow" fill="none"
+                    stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M9 18l6-6-6-6" />
+                  </svg></div>
+              </div>
+              <div class="bc-pack-row" onclick="bcSelectPack(this,25000,2099)">
+                <div class="bc-info">
+                  <div class="bc-credits-lbl">25,000<span class="unit">/Credits</span></div>
+                  <div class="bc-cpp">$0.08 per record/lead</div>
+                </div>
+                <div class="bc-right"><span class="bc-price-tag">$2,099</span><svg class="bc-arrow" fill="none"
+                    stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M9 18l6-6-6-6" />
+                  </svg></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scale Packs -->
+          <div class="bc-tier">
+            <div class="bc-tier-hdr"><span class="bc-tier-title">Scale Packs</span><span class="bc-tier-range">35,000 –
+                250,000 Credits</span></div>
+            <div class="bc-packs-grid">
+              <div class="bc-pack-row" onclick="bcSelectPack(this,35000,2899)">
+                <div class="bc-info">
+                  <div class="bc-credits-lbl">35,000<span class="unit">/Credits</span></div>
+                  <div class="bc-cpp">$0.08 per record/lead</div>
+                </div>
+                <div class="bc-right"><span class="bc-price-tag">$2,899</span><svg class="bc-arrow" fill="none"
+                    stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M9 18l6-6-6-6" />
+                  </svg></div>
+              </div>
+              <div class="bc-pack-row" onclick="bcSelectPack(this,50000,3699)">
+                <div class="bc-info">
+                  <div class="bc-credits-lbl">50,000<span class="unit">/Credits</span></div>
+                  <div class="bc-cpp">$0.07 per record/lead</div>
+                </div>
+                <div class="bc-right"><span class="bc-price-tag">$3,699</span><svg class="bc-arrow" fill="none"
+                    stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M9 18l6-6-6-6" />
+                  </svg></div>
+              </div>
+              <div class="bc-pack-row" onclick="bcSelectPack(this,75000,4799)">
+                <div class="bc-info">
+                  <div class="bc-credits-lbl">75,000<span class="unit">/Credits</span></div>
+                  <div class="bc-cpp">$0.06 per record/lead</div>
+                </div>
+                <div class="bc-right"><span class="bc-price-tag">$4,799</span><svg class="bc-arrow" fill="none"
+                    stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M9 18l6-6-6-6" />
+                  </svg></div>
+              </div>
+              <div class="bc-pack-row" onclick="bcSelectPack(this,100000,5499)">
+                <div class="bc-info">
+                  <div class="bc-credits-lbl">100,000<span class="unit">/Credits</span></div>
+                  <div class="bc-cpp">$0.05 per record/lead</div>
+                </div>
+                <div class="bc-right"><span class="bc-price-tag">$5,499</span><svg class="bc-arrow" fill="none"
+                    stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M9 18l6-6-6-6" />
+                  </svg></div>
+              </div>
+              <div class="bc-pack-row" onclick="bcSelectPack(this,150000,6699)">
+                <div class="bc-info">
+                  <div class="bc-credits-lbl">150,000<span class="unit">/Credits</span></div>
+                  <div class="bc-cpp">$0.04 per record/lead</div>
+                </div>
+                <div class="bc-right"><span class="bc-price-tag">$6,699</span><svg class="bc-arrow" fill="none"
+                    stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M9 18l6-6-6-6" />
+                  </svg></div>
+              </div>
+              <div class="bc-pack-row" onclick="bcSelectPack(this,250000,8699)">
+                <div class="bc-info">
+                  <div class="bc-credits-lbl">250,000<span class="unit">/Credits</span></div>
+                  <div class="bc-cpp">$0.03 per record/lead</div>
+                </div>
+                <div class="bc-right"><span class="bc-price-tag">$8,699</span><svg class="bc-arrow" fill="none"
+                    stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M9 18l6-6-6-6" />
+                  </svg></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- High Volume Packs -->
+          <div class="bc-tier">
+            <div class="bc-tier-hdr"><span class="bc-tier-title">High Volume Packs</span><span
+                class="bc-tier-range">350,000 – 2,500,000 Credits</span></div>
+            <div class="bc-packs-grid">
+              <div class="bc-pack-row" onclick="bcSelectPack(this,350000,9999)">
+                <div class="bc-info">
+                  <div class="bc-credits-lbl">350,000<span class="unit">/Credits</span></div>
+                  <div class="bc-cpp">$0.029 per record/lead</div>
+                </div>
+                <div class="bc-right"><span class="bc-price-tag">$9,999</span><svg class="bc-arrow" fill="none"
+                    stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M9 18l6-6-6-6" />
+                  </svg></div>
+              </div>
+              <div class="bc-pack-row" onclick="bcSelectPack(this,500000,11999)">
+                <div class="bc-info">
+                  <div class="bc-credits-lbl">500,000<span class="unit">/Credits</span></div>
+                  <div class="bc-cpp">$0.024 per record/lead</div>
+                </div>
+                <div class="bc-right"><span class="bc-price-tag">$11,999</span><svg class="bc-arrow" fill="none"
+                    stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M9 18l6-6-6-6" />
+                  </svg></div>
+              </div>
+              <div class="bc-pack-row" onclick="bcSelectPack(this,750000,13999)">
+                <div class="bc-info">
+                  <div class="bc-credits-lbl">750,000<span class="unit">/Credits</span></div>
+                  <div class="bc-cpp">$0.019 per record/lead</div>
+                </div>
+                <div class="bc-right"><span class="bc-price-tag">$13,999</span><svg class="bc-arrow" fill="none"
+                    stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M9 18l6-6-6-6" />
+                  </svg></div>
+              </div>
+              <div class="bc-pack-row" onclick="bcSelectPack(this,1000000,15999)">
+                <div class="bc-info">
+                  <div class="bc-credits-lbl">1,000,000<span class="unit">/Credits</span></div>
+                  <div class="bc-cpp">$0.016 per record/lead</div>
+                </div>
+                <div class="bc-right"><span class="bc-price-tag">$15,999</span><svg class="bc-arrow" fill="none"
+                    stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M9 18l6-6-6-6" />
+                  </svg></div>
+              </div>
+              <div class="bc-pack-row" onclick="bcSelectPack(this,1500000,19999)">
+                <div class="bc-info">
+                  <div class="bc-credits-lbl">1,500,000<span class="unit">/Credits</span></div>
+                  <div class="bc-cpp">$0.013 per record/lead</div>
+                </div>
+                <div class="bc-right"><span class="bc-price-tag">$19,999</span><svg class="bc-arrow" fill="none"
+                    stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M9 18l6-6-6-6" />
+                  </svg></div>
+              </div>
+              <div class="bc-pack-row" onclick="bcSelectPack(this,2500000,24999)">
+                <div class="bc-info">
+                  <div class="bc-credits-lbl">2,500,000<span class="unit">/Credits</span></div>
+                  <div class="bc-cpp">$0.010 per record/lead</div>
+                </div>
+                <div class="bc-right"><span class="bc-price-tag">$24,999</span><svg class="bc-arrow" fill="none"
+                    stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M9 18l6-6-6-6" />
+                  </svg></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SIDEBAR -->
+        <div class="bc-sidebar">
+          <div class="bc-credits-card">
+            <div class="bc-cur-label">Your Current Credits</div>
+            <div class="bc-cur-value" id="bcCurrentCredits">0</div>
+            <ul class="bc-features">
+              <li><span class="bc-check"><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path d="M5 13l4 4L19 7" />
+                  </svg></span>1 Credit = 1 Full contact</li>
+              <li><span class="bc-check"><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path d="M5 13l4 4L19 7" />
+                  </svg></span>Credits never expire</li>
+              <li><span class="bc-check"><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path d="M5 13l4 4L19 7" />
+                  </svg></span>Pay-as-you-go</li>
+              <li><span class="bc-check"><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path d="M5 13l4 4L19 7" />
+                  </svg></span>No subscriptions</li>
+              <li><span class="bc-check"><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path d="M5 13l4 4L19 7" />
+                  </svg></span>No contracts</li>
+              <li><span class="bc-check"><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path d="M5 13l4 4L19 7" />
+                  </svg></span>Volume discounts</li>
+              <li><span class="bc-check"><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path d="M5 13l4 4L19 7" />
+                  </svg></span>Best price guarantee</li>
+              <li><span class="bc-check"><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path d="M5 13l4 4L19 7" />
+                  </svg></span>Enterprise features</li>
+            </ul>
+            <div class="bc-checkout" id="bcCheckoutPanel">
+              <div class="bc-checkout-summary" id="bcCheckoutSummary"></div>
+              <button class="bc-btn-buy" onclick="alert('Redirecting to secure checkout…')">Proceed to Checkout
+                →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    let filtered = [...RAW_DATA];
+    let currentPage = 1;
+    const PER_PAGE = 25;
+    let sortCol = 'company_name';
+    let sortDir = 1;
+
+    // CREDIT SYSTEM STATE
+    let credits = parseInt(localStorage.getItem('user_credits')) ?? 10;
+    if (isNaN(credits)) credits = 10;
+
+    let unlockedEmails = JSON.parse(localStorage.getItem('unlocked_emails') || '[]');
+
+    function saveState() {
+      localStorage.setItem('user_credits', credits);
+      localStorage.setItem('unlocked_emails', JSON.stringify(unlockedEmails));
+      updateHeader();
+    }
+
+    function updateHeader() {
+      document.getElementById('headerCredits').textContent = credits;
+      const bcEl = document.getElementById('bcCurrentCredits');
+      if (bcEl) bcEl.textContent = credits;
+      const buyBtn = document.getElementById('buyCreditsBtn');
+      if (credits < 10) {
+        buyBtn.style.display = 'block';
+      } else {
+        buyBtn.style.display = 'none';
+      }
+    }
+
+    function showPage(pageId) {
+      const dashboard = document.getElementById('mainDashboard');
+      const buyPage = document.getElementById('buyCreditsPage');
+      const sidebarItems = document.querySelectorAll('.sidebar-item');
+
+      sidebarItems.forEach(item => item.classList.remove('active'));
+
+      if (pageId === 'buy-credits') {
+        dashboard.style.display = 'none';
+        buyPage.style.display = 'block';
+        // Highlight "Buy Credits" (index 5 in the sidebar links)
+        document.querySelector('.sidebar-item[onclick*="buy-credits"]').classList.add('active');
+      } else {
+        dashboard.style.display = 'flex';
+        buyPage.style.display = 'none';
+        // Highlight "Builder-List" (index 2 in the sidebar links)
+        document.querySelector('.sidebar-item[onclick*="builder-list"]').classList.add('active');
+      }
+      window.scrollTo(0, 0);
+    }
+
+    function maskEmailWithUnlock(email) {
+      return `<span style="color:var(--blue, #1a56e8); font-weight:600; font-size:12px; display:inline-flex; align-items:center; gap:4px; padding:4px 8px; background:#e0f2fe; border-radius:4px;">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        Unlock Email
+      </span>`;
+    }
+
+    function unlockEmail(email) {
+      if (unlockedEmails.includes(email)) return;
+
+      if (credits <= 0) {
+        if (confirm('You don\'t have enough credits. Buy more credits?')) {
+          showPage('buy-credits');
+        }
+        return;
+      }
+
+      if (confirm(`Unlock this email for 1 credit? (Remaining: ${credits})`)) {
+        credits -= 1;
+        unlockedEmails.push(email);
+        saveState();
+        render();
+      }
+    }
+
+    const selectedStates = new Set();
+    const selectedTitles = new Set();
+    const selectedEvents = new Set();
+
+    const EVENTS_LIST = [
+      { name: "Paris Air Show Attendees List", slug: "paris-air-show-attendees-list" },
+      { name: "Hannover Messe Exhibitor List", slug: "hannover-messe-exhibitor-list" },
+      { name: "ITB Berlin Exhibitor List", slug: "itb-berlin-exhibitor-list" },
+      { name: "MWC Barcelona Exhibitor List", slug: "mwc-barcelona-exhibitor-list" },
+      { name: "Arab Health Attendees List (WHX Attendees List)", slug: "arab-health-attendees-list" },
+      { name: "CES Exhibitor List", slug: "ces-exhibitor-list" },
+      { name: "CES Attendees List", slug: "ces-attendees-list" },
+      { name: "Canton Fair Exhibitor List", slug: "canton-fair-exhibitor-list" },
+      { name: "GITEX Global Attendees List", slug: "gitex-global-attendees-list" },
+      { name: "Paris Air show Exhibitor List", slug: "paris-air-show-exhibitor-list" }
+    ];
+
+    // INIT
+    function init() {
+      buildEventOptions();
+      buildStateOptions();
+      buildTitleOptions();
+      updateHeader();
+      applyFilters();
+
+      document.getElementById('companySearch').addEventListener('input', e => {
+        applyFilters();
+      });
+
+      document.getElementById('clearAllBtn').addEventListener('click', clearAll);
+      document.getElementById('globalSearch').addEventListener('input', e => {
+        applyFilters();
+      });
+    }
+
+    function buildStateOptions(query = '') {
+      const states = [...new Set(RAW_DATA.map(r => r.state).filter(Boolean))].sort();
+      const el = document.getElementById('stateOptions');
+      el.innerHTML = states.filter(s => s.toLowerCase().includes(query.toLowerCase())).map(s =>
+        `<label class="filter-option"><input type="checkbox" ${selectedStates.has(s) ? 'checked' : ''} onchange="toggleState('${s}',this.checked)"><label>${s}</label></label>`
+      ).join('');
+    }
+
+    function buildEventOptions(query = '') {
+      const el = document.getElementById('eventOptions');
+      el.innerHTML = EVENTS_LIST.filter(e => e.name.toLowerCase().includes(query.toLowerCase())).map(e =>
+        `<label class="filter-option"><input type="checkbox" ${selectedEvents.has(e.slug) ? 'checked' : ''} onchange="toggleEvent('${e.slug}',this.checked)"><label>${e.name}</label></label>`
+      ).join('');
+    }
+
+    function buildTitleOptions(query = '') {
+      const titles = [...new Set(RAW_DATA.map(r => r.title).filter(Boolean))].sort();
+      const el = document.getElementById('titleOptions');
+      el.innerHTML = titles.filter(t => t.toLowerCase().includes(query.toLowerCase())).map(t => {
+        const safe = t.replace(/'/g, "&#39;").replace(/"/g, "&quot;");
+        return `<label class="filter-option"><input type="checkbox" ${selectedTitles.has(t) ? 'checked' : ''} onchange="toggleTitle('${safe}',this.checked)"><label title="${safe}">${safe}</label></label>`;
+      }).join('');
+    }
+
+    function filterStateOptions(q) { buildStateOptions(q); }
+    function filterTitleOptions(q) { buildTitleOptions(q); }
+    function filterEventOptions(q) { buildEventOptions(q); }
+
+    function toggleState(state, checked) {
+      if (checked) selectedStates.add(state); else selectedStates.delete(state);
+      applyFilters();
+    }
+    function toggleEvent(slug, checked) {
+      if (checked) selectedEvents.add(slug); else selectedEvents.delete(slug);
+      applyFilters();
+    }
+    function toggleTitle(title, checked) {
+      const t = title.replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+      if (checked) selectedTitles.add(t); else selectedTitles.delete(t);
+      applyFilters();
+    }
+
+    function toggleSection(id) {
+      const el = document.getElementById(id);
+      el.style.display = el.style.display === 'none' ? '' : 'none';
+    }
+
+    function clearAll() {
+      selectedStates.clear(); selectedTitles.clear(); selectedEvents.clear();
+      document.getElementById('companySearch').value = '';
+      document.getElementById('globalSearch').value = '';
+      document.getElementById('empMin').value = '';
+      document.getElementById('empMax').value = '';
+      document.getElementById('hasEmail').checked = false;
+      document.getElementById('hasLinkedin').checked = false;
+      document.getElementById('hasWebsite').checked = false;
+      buildEventOptions(); buildStateOptions(); buildTitleOptions();
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const compQ = document.getElementById('companySearch').value.toLowerCase();
+      const globalQ = document.getElementById('globalSearch').value.toLowerCase();
+      const empMin = parseInt(document.getElementById('empMin').value) || 0;
+      const empMax = parseInt(document.getElementById('empMax').value) || Infinity;
+      const needEmail = document.getElementById('hasEmail').checked;
+      const needLI = document.getElementById('hasLinkedin').checked;
+      const needWeb = document.getElementById('hasWebsite').checked;
+
+      filtered = RAW_DATA.filter(r => {
+        if (compQ && !(
+          r.company_name.toLowerCase().includes(compQ) ||
+          (r.first_name + ' ' + r.last_name).toLowerCase().includes(compQ)
+        )) return false;
+        if (globalQ) {
+          const all = Object.values(r).join(' ').toLowerCase();
+          if (!all.includes(globalQ)) return false;
+        }
+        if (selectedStates.size && !selectedStates.has(r.state)) return false;
+        if (selectedEvents.size && !selectedEvents.has(r.event_slug)) return false;
+        if (selectedTitles.size && !selectedTitles.has(r.title)) return false;
+        if (r.employee_count < empMin || r.employee_count > empMax) return false;
+        if (needEmail && !r.email) return false;
+        if (needLI && !r.linkedin_url) return false;
+        if (needWeb && !r.website) return false;
+        return true;
+      });
+
+      // Sort
+      filtered.sort((a, b) => {
+        let av = a[sortCol], bv = b[sortCol];
+        if (typeof av === 'number') return (av - bv) * sortDir;
+        return String(av || '').localeCompare(String(bv || '')) * sortDir;
+      });
+
+      currentPage = 1;
+      render();
+    }
+
+    function sortBy(col) {
+      if (sortCol === col) sortDir *= -1; else { sortCol = col; sortDir = 1; }
+      document.querySelectorAll('th').forEach(t => t.classList.remove('sorted'));
+      document.querySelectorAll('[id^="arrow_"]').forEach(a => a.textContent = '↕');
+      const th = document.getElementById('th_' + col);
+      if (th) { th.classList.add('sorted'); }
+      const arrow = document.getElementById('arrow_' + col);
+      if (arrow) arrow.textContent = sortDir === 1 ? '↑' : '↓';
+      applyFilters();
+    }
+
+    function render() {
+      const total = filtered.length;
+      const pages = Math.max(1, Math.ceil(total / PER_PAGE));
+      currentPage = Math.min(currentPage, pages);
+      const start = (currentPage - 1) * PER_PAGE;
+      const slice = filtered.slice(start, start + PER_PAGE);
+
+      document.getElementById('countBadge').textContent = total + ' result' + (total !== 1 ? 's' : '');
+
+      const tbody = document.getElementById('tableBody');
+      const empty = document.getElementById('emptyState');
+      if (!slice.length) {
+        tbody.innerHTML = '';
+        empty.style.display = 'flex';
+      } else {
+        empty.style.display = 'none';
+        tbody.innerHTML = slice.map(r => {
+          const contact = [r.first_name, r.last_name].filter(Boolean).join(' ');
+
+          let emailHtml = `<span style="color:#d1d5db;font-size:12px;">—</span>`;
+          if (r.email) {
+            if (unlockedEmails.includes(r.email)) {
+              emailHtml = `<a class="email-link" href="mailto:${r.email}" title="${r.email}">${r.email}</a>`;
+            } else {
+              emailHtml = `<span class="email-masked" onclick="unlockEmail('${r.email}')" style="cursor:pointer; display:inline-flex; align-items:center; transition:transform 0.1s;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='none'">
+                ${maskEmailWithUnlock(r.email)}
+              </span>`;
+            }
+          }
+
+          const liHtml = r.linkedin_url ? `<a class="linkedin-btn" href="${r.linkedin_url}" target="_blank" title="LinkedIn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+      </a>` : '';
+          const webHtml = r.website ? `<a class="linkedin-btn" href="https://${r.website}" target="_blank" title="Website" style="margin-left:4px;">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+      </a>` : '';
+          return `<tr>
+        <td><div class="company-name" title="${r.company_name}">${truncate(r.company_name, 28)}</div>${r.website ? `<a class="company-website" href="https://${r.website}" target="_blank">${r.website}</a>` : ''}</td>
+        <td><div class="contact-name">${contact}</div></td>
+        <td><span class="tag" title="${r.title}">${truncate(r.title || '—', 22)}</span></td>
+        <td><span class="tag" style="background:#e0f2fe;color:#0369a1;" title="${r.product_name}">${truncate(r.product_name || '—', 25)}</span></td>
+        <td>${emailHtml}</td>
+        <td>${r.employee_count ? `<span class="emp-badge">${r.employee_count}</span>` : '<span style="color:#d1d5db;font-size:12px;">—</span>'}</td>
+        <td><span style="font-size:12.5px;">${r.state || '—'}</span></td>
+        <!-- <td><span style="font-size:12px;color:var(--text-muted);">${r.booth_number || '—'}</span></td> -->
+        <td style="white-space:nowrap;">${liHtml}${webHtml}</td>
+      </tr>`;
+        }).join('');
+      }
+
+      const from = total ? start + 1 : 0;
+      const to = Math.min(start + PER_PAGE, total);
+      document.getElementById('pageInfo').textContent = `Showing ${from}–${to} of ${total}`;
+      renderPagination(pages);
+    }
+
+    function truncate(s, n) { return s && s.length > n ? s.slice(0, n) + '…' : (s || ''); }
+
+    function renderPagination(pages) {
+      const el = document.getElementById('pagination');
+      if (pages <= 1) { el.innerHTML = ''; return; }
+      let html = `<button class="page-btn" onclick="goPage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>‹</button>`;
+      const maxShow = 7;
+      let btns = [];
+      if (pages <= maxShow) {
+        btns = Array.from({ length: pages }, (_, i) => i + 1);
+      } else {
+        btns = [1];
+        if (currentPage > 3) btns.push('...');
+        for (let i = Math.max(2, currentPage - 1); i <= Math.min(pages - 1, currentPage + 1); i++) btns.push(i);
+        if (currentPage < pages - 2) btns.push('...');
+        btns.push(pages);
+      }
+      btns.forEach(b => {
+        if (b === '...') html += `<span class="page-btn" style="border:none;cursor:default;color:var(--text-muted);">…</span>`;
+        else html += `<button class="page-btn ${b === currentPage ? 'active' : ''}" onclick="goPage(${b})">${b}</button>`;
+      });
+      html += `<button class="page-btn" onclick="goPage(${currentPage + 1})" ${currentPage === pages ? 'disabled' : ''}>›</button>`;
+      el.innerHTML = html;
+    }
+
+    function goPage(p) { currentPage = p; render(); document.querySelector('.table-wrapper').scrollTop = 0; }
+
+    function exportCSV() {
+      const cols = ['company_name', 'website', 'first_name', 'last_name', 'title', 'product_name', 'email', 'employee_count', 'state', 'booth_number', 'address', 'linkedin_url'];
+      const header = cols.join(',');
+      const rows = filtered.map(r => cols.map(c => {
+        const v = String(r[c] || '').replace(/"/g, '""');
+        return `"${v}"`;
+      }).join(','));
+      const csv = [header, ...rows].join('\n');
+      const a = document.createElement('a');
+      a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+      a.download = 'exhibitors_filtered.csv';
+      a.click();
+    }
+
+    init();
+  </script>
+</body>
+
+</html>
